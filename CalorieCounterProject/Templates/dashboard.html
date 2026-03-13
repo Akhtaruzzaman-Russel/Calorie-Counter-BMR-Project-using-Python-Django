@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    
+    <div class="card">
+        <h3 style="color: #2c3e50; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">Health Profile</h3>
+        <form method="POST" class="django-form">
+            {% csrf_token %}
+            {{ profile_form.as_p }}
+            <button type="submit" name="profile_submit" class="btn">Update Profile & Calculate</button>
+        </form>
+        
+        {% if bmr_result %}
+        <div style="margin-top: 25px; padding: 15px; background: #ebf9f0; border-left: 5px solid #2ecc71; border-radius: 4px;">
+            <p style="margin: 0; color: #27ae60; font-weight: bold;">Daily Required Calories:</p>
+            <h2 style="margin: 5px 0; color: #2c3e50;">{{ bmr_result }} kcal</h2>
+            <small style="color: #7f8c8d;">Based on the NSDA Level-4 formula[cite: 9, 11].</small>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3 style="color: #2c3e50; border-bottom: 2px solid #f1f1f1; padding-bottom: 10px;">Log Food Consumption</h3>
+        <form method="POST" class="django-form" style="display: flex; gap: 10px; align-items: flex-end;">
+            {% csrf_token %}
+            <div style="flex: 2;">{{ consume_form.item_name.label_tag }} {{ consume_form.item_name }}</div>
+            <div style="flex: 1;">{{ consume_form.calories.label_tag }} {{ consume_form.calories }}</div>
+            <button type="submit" name="log_submit" class="btn" style="height: 45px;">Add</button>
+        </form>
+
+        <h4 style="margin-top: 30px; color: #34495e;">Today's Summary</h4>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 10px;">
+            <thead>
+                <tr style="background: #f8f9fa; text-align: left;">
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd;">Food Item</th>
+                    <th style="padding: 10px; border-bottom: 1px solid #ddd; text-align: right;">Calories</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for entry in daily_logs %}
+                <tr>
+                    <td style="padding: 10px; border-bottom: 1px solid #eee;">{{ entry.name }}</td>
+                    <td style="padding: 10px; border-bottom: 1px solid #eee; text-align: right;">{{ entry.calories }} kcal</td>
+                </tr>
+                {% endfor %}
+                <tr style="font-weight: bold; background: #fffcf0;">
+                    <td style="padding: 10px;">Total Consumed</td>
+                    <td style="padding: 10px; text-align: right; color: #e67e22;">{{ total_consumed }} kcal</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

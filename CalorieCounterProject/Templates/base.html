@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CaloryCounter | NSDA Level-4</title>
+    <style>
+        :root {
+            --primary: #2ecc71;
+            --secondary: #34495e;
+            --light: #f4f7f6;
+            --dark: #2c3e50;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: var(--light); }
+        nav { background: var(--secondary); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .nav-links a { color: white; text-decoration: none; margin-left: 20px; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 20px; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn { background: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; }
+        .btn-alt { background: var(--secondary); }
+    </style>
+</head>
+<body>
+    <nav>
+        <h2>CaloryCounter</h2>
+        <div class="nav-links">
+            <a href="#">Dashboard</a>
+            <a href="#">Profile</a>
+            <a href="{% url 'Logout' %}">Logout</a>
+        </div>
+    </nav>
+
+
+    <div class="container">
+
+        {% block content %}
+        
+        {% endblock %}
+        
+    </div>
+</body>
+</html>

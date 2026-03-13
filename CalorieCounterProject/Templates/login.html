@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container" style="max-width: 400px; margin: 80px auto;">
+    <div class="card">
+        <h2 style="text-align: center; color: #34495e;">Welcome Back</h2>
+        <p style="text-align: center; color: #7f8c8d; margin-bottom: 30px;">Please login to track your calories</p>
+        
+        <form method="POST" class="django-form">
+            {% csrf_token %}
+                 {{ login_form.as_p }}
+            <button type="submit" class="btn" style="width: 100%;">Sign In</button>
+        </form>
+        
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'register' %}" style="color: #7f8c8d; font-size: 0.85rem; text-decoration: none;">
+                Don't have an account? <span style="color: #2ecc71;">Register</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
